@@ -1,0 +1,26 @@
+Folder PATH listing
+Volume serial number is 9CC6-0AA5
+C:.
+|   README.md
+|   structure.txt
+|   
++---.vscode
+|       settings.json
+|       
++---examples
+|       hello.c
+|       
++---include
+|   +---diagnostics
+|   \---lexer
+|           lexer.hpp
+|           token.hpp
+|           
++---src
+|   +---diagnostics
+|   \---lexer
+|           token.cpp
+|           
+\---tests
+    +---lexer_tests
+    \---parser_tests

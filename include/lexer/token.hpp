@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstddef>
 #include <string>
 
 enum class TokenType{
@@ -17,6 +18,7 @@ enum class TokenType{
     //Keywords
     KwAuto,
     KwBreak,
+    KwCase,
     KwChar,
     KwConst,
     KwContinue,
@@ -53,7 +55,7 @@ enum class TokenType{
     Minus,
     Star,
     Slash,
-    Percentage,
+    Percent,
 
     Equal,
     EqualEqual,
@@ -71,7 +73,7 @@ enum class TokenType{
     BitwiseAnd,
     BitwiseOr,
     BitwiseXor,
-    BitwiseOr,
+    BitwiseNot,
 
     PlusPlus,
     MinusMinus,
@@ -86,6 +88,7 @@ enum class TokenType{
     MinusEqual,
     StarEqual,
     SlashEqual,
+    PercentEqual,
 
     AndEqual,
     OrEqual,
@@ -103,22 +106,22 @@ enum class TokenType{
     LeftBracket,
     RightBracket,
 
-    comma,
+    Comma,
     Semicolon,
-    colon,
+    Colon,
     Question,
 
     Dot,
 };
 
 struct SourceLocation{
-    std::size_t offset;
-    std::size_t line;
-    std::size_t column;
+    std::size_t offset = 0;
+    std::size_t line = 1;
+    std::size_t column = 1;
 };
 
 struct Token{
-    TokenType type;
+    TokenType type = TokenType::Invalid;
     std::string lexeme;
     SourceLocation location;
 };
